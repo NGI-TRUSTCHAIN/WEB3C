@@ -77,7 +77,7 @@ The operational flow consists of the following steps:
 
 1. **Transaction Fee Payment**
 
-   ![](Aspose.Words.24d9bb4a-5b99-42fa-b578-498afa755ce3.005.png)Based on the selected blockchains, a fee will be calculated to cover transaction costs. Payment is processed through the Stripe gateway, ensuring speed and security. Credential visualization on Algorand remains free. During this step, the user will receive a confirmation email including a payment receipt and order number. If replication of the NFT on the target blockchain fails, the system will automatically issue a refund of the transaction fee.
+   ![](Aspose.Words.24d9bb4a-5b99-42fa-b578-498afa755ce3.005.png)Based on the selected blockchains, a fee will be calculated to cover transaction costs. Payment is processed through the Stripe  or Paypal or another payement platforms gateway, ensuring speed and security. Credential visualization on Algorand remains free. During this step, the user will receive a confirmation email including a payment receipt and order number. If replication of the NFT on the target blockchain fails, the system will automatically issue a refund of the transaction fee.
 
 
 
@@ -170,7 +170,7 @@ The architecture of the Trust Chain platform is modular and scalable, designed t
 1. **Target Blockchain Selection**\
    The user selects one or more destination chains for replication.
 1. **Fee Payment and Credential Duplication**\
-   The platform processes the payment via Stripe, after which the bridge generates the NFT and links it to the metadata.
+   The platform processes the payment via Stripe or Paypal or another payement platforms, after which the bridge generates the NFT and links it to the metadata.
 1. **Replicated Credential Visualization**\
    The system sends a notification to the Supervisor with a link to access and view the NFT directly on the chosen blockchain.
 -----
