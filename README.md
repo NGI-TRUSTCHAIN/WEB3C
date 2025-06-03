@@ -1,4 +1,4 @@
-**WB3C Project 23/05/2025**
+**WB3C Project**
 #
 #
 # ![](Aspose.Words.24d9bb4a-5b99-42fa-b578-498afa755ce3.001.png)
