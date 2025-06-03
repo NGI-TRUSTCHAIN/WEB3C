@@ -1,6 +1,5 @@
-# ![](Aspose.Words.7889f825-a622-4b52-a979-89501ebef6ac.001.png)
 # **Scurity and technical  informations**
-
+# ![](Aspose.Words.7889f825-a622-4b52-a979-89501ebef6ac.001.png)
 
 
 ## **1. Introduction**
