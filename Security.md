@@ -1,8 +1,5 @@
-﻿**WB3C Project 23/05/2025**
-#
-#
 # ![](Aspose.Words.7889f825-a622-4b52-a979-89501ebef6ac.001.png)
-# **Technical  Analisys**
+# **Scurity and technical  informations**
 
 
 
