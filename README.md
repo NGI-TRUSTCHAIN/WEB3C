@@ -34,7 +34,7 @@ The operational flow consists of the following steps:
 
    ![](Aspose.Words.24d9bb4a-5b99-42fa-b578-498afa755ce3.002.png) 
 
-
+#
 
  
 
@@ -76,7 +76,9 @@ The operational flow consists of the following steps:
 
 1. **Transaction Fee Payment**
 
-   ![](Aspose.Words.24d9bb4a-5b99-42fa-b578-498afa755ce3.005.png)Based on the selected blockchains, a fee will be calculated to cover transaction costs. Payment is processed through the Stripe  or Paypal or another payement platforms gateway, ensuring speed and security. Credential visualization on Algorand remains free. During this step, the user will receive a confirmation email including a payment receipt and order number. If replication of the NFT on the target blockchain fails, the system will automatically issue a refund of the transaction fee.
+   ![](Aspose.Words.24d9bb4a-5b99-42fa-b578-498afa755ce3.005.png)
+
+   Based on the selected blockchains, a fee will be calculated to cover transaction costs. Payment is processed through the Stripe  or Paypal or another payement platforms gateway, ensuring speed and security. Credential visualization on Algorand remains free. During this step, the user will receive a confirmation email including a payment receipt and order number. If replication of the NFT on the target blockchain fails, the system will automatically issue a refund of the transaction fee.
 
 
 
@@ -117,7 +119,9 @@ The operational flow consists of the following steps:
 
 1. **Credential Visualization on Target Chain**
 
-   ![](Aspose.Words.24d9bb4a-5b99-42fa-b578-498afa755ce3.009.png)By clicking the link provided in the previous step, the user will be redirected to the selected blockchain’s Distributed Ledger Technology (DLT), where they can view the transaction status and replicated data. The blockchains currently supported for this project are Ethereum and Polygon, allowing users to view operations on their respective explorers: Etherscan (<https://sepolia.etherscan.io/tx/>)and PolygonScan(<https://amoy.polygonscan.com/tx/>).
+   ![](Aspose.Words.24d9bb4a-5b99-42fa-b578-498afa755ce3.009.png)
+
+   By clicking the link provided in the previous step, the user will be redirected to the selected blockchain’s Distributed Ledger Technology (DLT), where they can view the transaction status and replicated data. The blockchains currently supported for this project are Ethereum and Polygon, allowing users to view operations on their respective explorers: Etherscan (<https://sepolia.etherscan.io/tx/>)and PolygonScan(<https://amoy.polygonscan.com/tx/>).
 
 
 
