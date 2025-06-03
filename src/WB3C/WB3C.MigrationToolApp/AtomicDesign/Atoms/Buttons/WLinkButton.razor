@@ -1,0 +1,31 @@
+<a href="@Href"
+   referrerpolicy="@(EnumUtils.GetEnumMemberValue(typeof(LinkBtnReferrerPolicyEnum), ReferrerPolicy))"
+   target="@(EnumUtils.GetEnumMemberValue(typeof(LinkBtnTargetEnum), Target))"
+   class="wb-linkbtn flex flex-row items-center">
+    @if (IconContent != null) 
+    {
+        <div class="pr-2">
+            @IconContent
+        </div>
+    }
+    <span class="font-semibold underline text-base">@Label</span>
+</a>
+
+@code {
+    [Parameter]
+    public required string Label { get; set; } = String.Empty;
+    [Parameter]
+    public string Href { get; set; } = "#";
+    [Parameter]
+    public LinkBtnReferrerPolicyEnum ReferrerPolicy { get; set; } = LinkBtnReferrerPolicyEnum.NO_REFERRER;
+    [Parameter]
+    public LinkBtnTargetEnum Target { get; set; } = LinkBtnTargetEnum.BLANK;
+    [Parameter]
+    public RenderFragment? IconContent { get; set; }
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+}

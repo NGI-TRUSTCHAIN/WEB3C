@@ -1,0 +1,92 @@
+﻿@using WB3C.MigrationToolApp.AtomicDesign.Atoms.SVG.Semantic
+
+@inject ToastService ToastService
+@implements IDisposable
+
+@if (IsVisible) 
+{
+    <div class="cs-toast cs-toast-visible bg-opacity-50 @BackgroundCssClass">
+        <div class="flex flex-row gap-2">
+            @if (Icon is not null)
+            {
+                <SVGHolder Width="40" Height="40">
+                    <DynamicComponent Type="@Icon" />
+                </SVGHolder>
+            }
+            <div class="flex flex-grow m-auto">
+                @if (!String.IsNullOrEmpty(Message))
+                {
+                    <p>@Message</p>
+                }
+                else
+                {
+                    <p>@Heading</p>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private String? Heading;
+    private String? Message;
+    private Boolean IsVisible;
+    private String? BackgroundCssClass;
+    private Type? Icon;
+
+    protected override void OnInitialized()
+    {
+        ToastService.OnShow += ShowToast;
+        ToastService.OnHide += HideToast;
+    }
+
+    private void ShowToast(string message, ToastLevelEnum level)
+    {
+        BuildToastSettings(level, message);
+        IsVisible = true;
+        StateHasChanged();
+    }
+
+    private void HideToast()
+    {
+        IsVisible = false;
+        StateHasChanged();
+    }
+
+    private void BuildToastSettings(ToastLevelEnum level, string message)
+    {
+        switch (level)
+        {
+            case ToastLevelEnum.INFO:
+                BackgroundCssClass = "bg-semantic-info";
+                Icon = typeof(InfoIcon);
+                Heading = localizer["ToastInfo"];
+                break;
+            case ToastLevelEnum.SUCCESS:
+                BackgroundCssClass = $"bg-semantic-success";
+                Icon = typeof(CheckIcon);
+                Heading = localizer["ToastSuccess"];
+                break;
+            case ToastLevelEnum.WARNING:
+                BackgroundCssClass = "bg-semantic-warning";
+                Icon = typeof(WarningIcon);
+                Heading = localizer["ToastWarning"];
+                break;
+            case ToastLevelEnum.ERROR:
+                BackgroundCssClass = "bg-semantic-error";
+                Icon = typeof(ErrorIcon);
+                Heading = localizer["ToastError"];
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(level), level, null);
+        }
+
+        Message = message;
+    }
+
+    void IDisposable.Dispose()
+    {
+        ToastService.OnShow -= ShowToast;
+        ToastService.OnHide -= HideToast;
+    }
+}

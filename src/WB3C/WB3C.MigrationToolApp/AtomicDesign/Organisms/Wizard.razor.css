@@ -1,0 +1,16 @@
+﻿.disabled {
+    user-select: none;
+    pointer-events: none;
+}
+
+span.disabled {
+    color: var(--neutral-secondary-dark)
+}
+
+span.completed {
+    color: var(--neutral-white)
+}
+
+span.active, span.completed {
+    font-weight: 500;
+}

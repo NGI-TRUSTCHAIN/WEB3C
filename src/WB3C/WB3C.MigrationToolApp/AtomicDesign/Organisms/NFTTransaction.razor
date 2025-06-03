@@ -1,0 +1,62 @@
+﻿@inject WB3CApi WB3CService
+
+@inject DuplicationRequestStateService DuplicationRequestService
+
+@inject ToastService ToastService
+
+<Loader ShowLoader="@IsLoading" IsFullScreen="false" />
+@if (!IsLoading && Model != null)
+{
+    <div class="flex flex-col items-center p-4">
+        <h5 class="font-bold mb-4 text-center @(Model.Status ? "text-accent-green" : "text-semantic-error")">
+            @(localizer["NFTTransactionTitle", Model.Status ? localizer["NFTTransactionTitleSuccess"] : localizer["NFTTransactionTitleError"], Model.DestinationChainName])
+        </h5>
+        <h6 class="text-neutral-white text-center @(Model.Status ? "mb-1" : "mb-4")">
+            @(Model.Status ? localizer["NFTTransactionSubtitleSuccess"] : localizer["NFTTransactionSubtitleError"])
+        </h6>
+        @if (Model.Status)
+        {
+            <div class="mb-4">
+                <WLinkButton Href="@(Model.UrlTransaction)" Label="@String.Format(localizer["NFTTransactionLinkLabel"], Model.ExplorerName)">
+                    <IconContent>
+                        <SVGHolder Width="18" Height="20" viewBox="0 0 18 20">
+                            <BCLinkIcon />
+                        </SVGHolder>
+                    </IconContent>
+                </WLinkButton>
+            </div>
+        }
+        <p class="text-neutral-white text-center font-medium">
+            @(Model.Status ? localizer["NFTTransactionDescriptionSuccess"] : localizer["NFTTransactionDescriptionError"])
+        </p>
+    </div>
+}
+
+@code {
+    private ExportBlockchainResultDTO? Model;
+
+    string? DuplicationRequestId = String.Empty;
+
+    private bool IsLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        IsLoading = true;
+
+        DuplicationRequestId = await DuplicationRequestService.LoadState();
+
+        if (String.IsNullOrEmpty(DuplicationRequestId))
+        {
+            ToastService.ShowToast(localizer["PaymentStateError"], ToastLevelEnum.ERROR);
+            return;
+        }
+
+        Model = await WB3CService.ExportToBlockchain(Guid.Parse(DuplicationRequestId!));
+
+        await DuplicationRequestService.ClearState();
+
+        IsLoading = false;
+
+        StateHasChanged();
+    }
+}

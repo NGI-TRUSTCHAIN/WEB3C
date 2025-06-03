@@ -1,0 +1,21 @@
+﻿@inject NavigationManager Navigation
+
+<nav class="navbar mx-auto px-4 md:px-8 xl:px-14 sticky top-0 z-50 shrink-0 w-full">
+    <div class="wrapper py-2">
+        <div class="header-container sm:items-stretch sm:justify-start">
+            <div class="flex items-center space-x-3">
+                <img title="WBC3" class="logo cursor-pointer" src="/brand/wb3c_logo.png" @onclick=@HandleClick />
+                <h4 class="nav-title pl-4 text-neutral-white">@localizer["DashboardTitle"]</h4>
+            </div>
+        </div>
+    </div>
+</nav>
+
+@code {
+
+    protected void HandleClick(MouseEventArgs e)
+    {
+        if (e.Button != 0 || e.Detail > 1) return;
+        Navigation.NavigateTo("/dashboard");
+    }
+}

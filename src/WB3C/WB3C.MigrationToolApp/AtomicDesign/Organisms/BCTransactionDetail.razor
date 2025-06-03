@@ -1,0 +1,21 @@
+﻿@if(Model != null) 
+{
+    <div class="flex flex-col gap-y-6">
+        <WLabelValue Label="@localizer["BCAssetName"]" Value="@Model.SourceNFTName" />
+        <WLabelValue Label="@localizer["BCAssetID"]" Value="@Model.SourceNFTAssetId" />
+        <WLabelValue Label="@localizer["BCUnitName"]" Value="@Model.SourceNFTUnitName" />
+        <WLabelValue Label="@localizer["BCSender"]" Value="@Model.SourceNFTSender" />
+        <WLabelValue Label="@localizer["BCReceiver"]" Value="@Model.SourceNFTReceiver" />
+    </div>
+}
+
+@code {
+    [Parameter]
+    public DuplicationRequestDTO? Model { get; set; }
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+}

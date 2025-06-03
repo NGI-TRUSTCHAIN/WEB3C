@@ -1,0 +1,17 @@
+﻿@page "/unauthorized"
+
+@inject NavigationManager Navigation
+
+@layout StatusLayout
+
+<StatusContent Title="@localizer["UnauthorizedTitle"]"
+               Description="@((MarkupString)localizer["UnauthorizedSubtitle"].Value)"
+               Status="StatusContentEnum.ERROR">
+    <ChildContent>
+        <div class="mt-10">
+            <WButton Label="@localizer["UtilsDashboard"]"
+                     BtnType="BtnTypeEnum.PRIMARY"
+                     Callback="@(() => Navigation.NavigateTo("/dashboard", false))" />
+        </div>
+    </ChildContent>
+</StatusContent>

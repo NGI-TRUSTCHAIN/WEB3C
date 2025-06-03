@@ -1,0 +1,34 @@
+﻿@if(ShowLoader) 
+{
+    <div class="loader @(!IsFullScreen ? "embedded" : String.Empty) flex flex-col fade-in">
+        <div class="content fade-in">
+            <div class="spinner">
+                <div class="spinner-dot"></div>
+                <div class="spinner-dot"></div>
+                <div class="spinner-dot"></div>
+                <div class="spinner-dot"></div>
+                <div class="spinner-dot"></div>
+                <div class="spinner-dot"></div>
+            </div>
+        </div>
+        @if (!String.IsNullOrEmpty(Label))
+        {
+            <h3 class="text-neutral-white my-4 fade-in">@Label</h3>
+        }
+    </div>
+}
+
+@code {
+    [Parameter]
+    public Boolean ShowLoader { get; set; }
+    [Parameter]
+    public String Label { get; set; } = String.Empty;
+    [Parameter] 
+    public Boolean IsFullScreen { get; set; } = true;
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+}

@@ -1,0 +1,69 @@
+﻿@page "/payment/redirect"
+
+@inject PaymentApi PaymentService
+@inject ToastService ToastService
+
+@inject DuplicationRequestStateService DuplicationRequestService
+
+@inject NavigationManager Navigation
+
+@layout RedirectLayout
+
+<Loader ShowLoader="@IsLoading" Label="@localizer["PaymentPending"]" />
+
+@code {
+    private Boolean IsLoading { get; set; } = true;
+
+    string? DuplicationRequestId = String.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        IsLoading = true;
+
+        DuplicationRequestId = await DuplicationRequestService.LoadState();
+
+        if (string.IsNullOrEmpty(DuplicationRequestId))
+        {
+            IsLoading = false;
+            ToastService.ShowToast(localizer["PaymentStateError"], ToastLevelEnum.ERROR);
+        }
+
+        HandlePaymentDTO request = new HandlePaymentDTO()
+            {
+                DuplicationRequestId = Guid.Parse(DuplicationRequestId!)
+            };
+
+        var uri = new Uri(Navigation.Uri);
+        var queryString = uri.Query;
+
+        if (!String.IsNullOrEmpty(queryString))
+        {
+            var parameters = queryString.TrimStart('?').Split('&');
+            foreach (var param in parameters)
+            {
+                var keyValue = param.Split('=');
+                if (keyValue.Length == 2 && keyValue[0] == "session_id")
+                    request.SessionId = Uri.UnescapeDataString(keyValue[1]);
+            }
+
+            if (!request.GetType().GetProperties().Select(x => x.GetValue(request)).All(value => value is not null)) Navigation.NavigateTo("/payment/cancel");
+
+            var response = await PaymentService.HandlePayment(request);
+
+            if (response is null)
+            {
+                ToastService.ShowToast(localizer["Error"], ToastLevelEnum.ERROR);
+                IsLoading = false;
+                return;
+            }
+
+            if(response!.Esito == StatoPagamentoEnum.Pagato)
+                Navigation.NavigateTo($"/payment/confirm/{response.ProgressivoOrdine}");
+            else Navigation.NavigateTo($"/payment/cancel/{response.ProgressivoOrdine}&status={response.Esito.ToString()}");
+        }
+
+        IsLoading = false;
+
+        await InvokeAsync(StateHasChanged);
+    }
+}

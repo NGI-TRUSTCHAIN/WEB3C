@@ -1,0 +1,302 @@
+﻿@page "/dashboard"
+
+@inject WB3CApi WB3CService
+@inject PaymentApi PaymentService
+
+@inject UserWizardStateService UserWizardState
+@inject DuplicationRequestStateService DuplicationRequestService
+
+@inject ToastService ToastService
+
+@inject NavigationManager Navigation
+
+@implements IDisposable
+
+<div class="bg-[#22283E80] w-full px-4 py-8 md:px-6 xl:px-8 rounded-lg">
+    @if (WB3CWizard is not null)
+    {
+        <Wizard WizardModel="WB3CWizard" HandleNext="HandleNext" HandlePrev="HandlePrev" IsLoading="IsLoading">
+            <ChildContent>
+                <WizardStep StepNumber="1">
+                    <EnterCredentialForm @ref="enterCredentialFormId" />
+                </WizardStep>
+                <WizardStep StepNumber="2">
+                    <BCTransactionDetail Model="@UserWizardState.CurrentState.DuplicationRequest" />
+                </WizardStep>
+                <WizardStep StepNumber="3">
+                    <ChooseBlockchainForm @ref="chooseBCFormId" BCOptions="@UserWizardState.CurrentState.DestinationBlockchains" />
+                </WizardStep>
+                <WizardStep StepNumber="4">
+                    <PaymentForm @ref="paymentFormId" />
+                </WizardStep>
+                <WizardStep StepNumber="5">
+                    <NFTTransaction />
+                </WizardStep>
+            </ChildContent>
+        </Wizard>
+    }
+</div>
+
+@code {
+    private WizardModel WB3CWizard = default!;
+
+    private Dictionary<int, WizardStepModel> _stepStates = [];
+
+    private int TotalSteps => _stepStates.Count;
+
+    private EnterCredentialForm enterCredentialFormId = default!;
+    private ChooseBlockchainForm chooseBCFormId = default!;
+    private PaymentForm paymentFormId = default!;
+
+    string? DuplicationRequestId = String.Empty;
+
+    Boolean IsLoading { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadStepperModel();
+
+        if (WizardUtils.IsStepperCompleted(_stepStates))
+        {
+            WB3CWizard ??= new WizardModel(_stepStates, _stepStates.Count);
+            WB3CWizard.SetCurrentStepCompleted();
+        }
+        else 
+        {
+            await DuplicationRequestService.ClearState();
+            _stepStates = _stepStates = WizardUtils.GetBaseStepper(localizer);
+            WB3CWizard ??= new WizardModel(_stepStates, 1);
+        }
+
+        StateHasChanged();
+    }
+
+    private async Task LoadStepperModel()
+    {
+        DuplicationRequestId = await DuplicationRequestService.LoadState();
+
+        if (String.IsNullOrEmpty(DuplicationRequestId))
+            _stepStates = _stepStates = WizardUtils.GetBaseStepper(localizer);
+        else
+        {
+            var userRequest = await WB3CService.GetUserDuplicationRequest(Guid.Parse(DuplicationRequestId!));
+
+            if (userRequest != null)
+            {
+                _stepStates = new Dictionary<int, WizardStepModel>
+                {
+                    { 1, new WizardStepModel() { Label = localizer["WizardStepOneLabel"], Status = WizardUtils.GetStepStatusForStepOne(userRequest) } },
+                    { 2, new WizardStepModel() { Label = localizer["WizardStepTwoLabel"], Status = WizardUtils.GetStepStatusForStepTwo(userRequest) } },
+                    { 3, new WizardStepModel() { Label = localizer["WizardStepThreeLabel"], Status = WizardUtils.GetStepStatusForStepThree(userRequest) } },
+                    { 4, new WizardStepModel() { Label = localizer["WizardStepFourLabel"], Status = WizardUtils.GetStepStatusForStepFour(userRequest) } },
+                    { 5, new WizardStepModel() { Label = localizer["WizardStepFiveLabel"], Status = WizardUtils.GetStepStatusForStepFive(userRequest) } }
+                };
+            }
+            else
+                _stepStates = _stepStates = WizardUtils.GetBaseStepper(localizer);
+
+        }
+    }
+
+    private async Task HandleEnterCredentialStep(UserWizardModel newWizardState)
+    {
+        if (!enterCredentialFormId.IsFormValid()) return;
+
+        IsLoading = true;
+        try
+        {
+            var form = enterCredentialFormId.GetFormModel();
+
+            if (newWizardState.DuplicationRequest?.SourceNFTTransaction != form.SourceCredential ||
+                newWizardState.DuplicationRequest?.SourceNFTTransactionUrl != form.BadgeUrl)
+            {
+                var request = new RequestSourceBlockchainVerificationDTO
+                    {
+                        SourceBlockchainTransaction = form.SourceCredential,
+                        UrlMetadata = form.BadgeUrl
+                    };
+
+                var response = await WB3CService.GetCredentialDetail(request);
+                if (response != null)
+                {
+                    await DuplicationRequestService.SetState(response.DuplicationRequestId);
+                    newWizardState.DuplicationRequest = new DuplicationRequestDTO
+                        {
+                            SourceNFTName = response.AssetName,
+                            SourceNFTAssetId = response.AssetId,
+                            SourceNFTUnitName = response.UnitName,
+                            SourceNFTSender = response.Sender,
+                            SourceNFTReceiver = response.Receiver,
+                            SourceNFTTransaction = request.SourceBlockchainTransaction,
+                            SourceNFTTransactionUrl = request.UrlMetadata
+                        };
+                    UserWizardState.SetState(newWizardState);
+                    SetCurrentStepAndGoToNext();
+                }
+                else
+                {
+                    ToastService.ShowToast(localizer["BaseErrorMessage"], ToastLevelEnum.ERROR);
+                }
+            }
+            else
+            {
+                SetCurrentStepAndGoToNext();
+            }
+        }
+        finally
+        {
+            IsLoading = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private async Task HandleShowDetailCredential(UserWizardModel newWizardState)
+    {
+        IsLoading = true;
+        try
+        {
+            if (newWizardState.DestinationBlockchains == null || !newWizardState.DestinationBlockchains.Any())
+            {
+                newWizardState.DestinationBlockchains = await LoadDestinationBlockchains();
+                UserWizardState.SetState(newWizardState);
+            }
+
+            SetCurrentStepAndGoToNext();
+        }
+        finally
+        {
+            IsLoading = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+
+    private async Task<List<SelectOptionModel<ChainClientDTO>>?> LoadDestinationBlockchains()
+    {
+        List<ChainClientDTO>? destinationBC = await WB3CService.GetDestinationBlockchains();
+        if (destinationBC != null)
+        {
+            return destinationBC
+                .Select((x, i) => new SelectOptionModel<ChainClientDTO>
+                    {
+                        Value = x,
+                        Label = x.Description ?? string.Empty,
+                        IsSelected = i == 0,
+                        IsDisabled = false
+                    }).ToList();
+        }
+        else ToastService.ShowToast(localizer["BaseErrorMessage"], ToastLevelEnum.ERROR);
+
+        return null;
+    }
+
+    private async Task HandleDestinationBC(UserWizardModel newWizardState)
+    {
+        if (!chooseBCFormId.IsFormValid()) return;
+
+        IsLoading = true;
+        try
+        {
+            Guid selectedChainId = chooseBCFormId.GetSelectedBlockchain();
+            if (selectedChainId != Guid.Empty)
+            {
+                newWizardState.DuplicationRequest!.DestinationChainId = selectedChainId;
+                UserWizardState.SetState(newWizardState);
+                SetCurrentStepAndGoToNext();
+            }
+        }
+        finally
+        {
+            IsLoading = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private async Task HandlePaymentForm(UserWizardModel newWizardState)
+    {
+        if (!paymentFormId.IsFormValid()) return;
+
+        IsLoading = true;
+        try
+        {
+            PaymentDataForm formModel = paymentFormId.GetFormModel();
+
+            if (formModel != null)
+            {
+                newWizardState.DuplicationRequest!.UserNameCompany = formModel.NameCompanyName!;
+                newWizardState.DuplicationRequest!.UserEmail = formModel.Email!;
+
+                DuplicationRequestId = await DuplicationRequestService.LoadState();
+
+                if (!Guid.TryParse(DuplicationRequestId, out _)) return;
+
+                UserWizardState.SetState(newWizardState);
+
+                RequestPaymentDTO request = new RequestPaymentDTO
+                    {
+                        DuplicationRequestId = Guid.Parse(DuplicationRequestId!),
+                        SelectedBlockchain = Guid.Parse(UserWizardState.CurrentState.DuplicationRequest!.DestinationChainId.ToString()!),
+                        NameCompanyName = formModel.NameCompanyName ?? string.Empty,
+                        MailUser = formModel.Email ?? string.Empty,
+                    };
+
+                string? paymentUrl = await PaymentService.GetCheckoutUrl(request);
+
+                if (!string.IsNullOrEmpty(paymentUrl))
+                {
+                    Navigation.NavigateTo(paymentUrl);
+                }
+                else
+                {
+                    ToastService.ShowToast(localizer["BaseErrorMessage"], ToastLevelEnum.ERROR);
+                }
+            }
+        }
+        finally
+        {
+            IsLoading = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+
+    private async Task HandleNFTStep() 
+    {
+        UserWizardState.ClearState();
+        await DuplicationRequestService.ClearState();
+        Navigation.NavigateTo("/dashboard", true);
+    }
+
+    private void HandlePrev()
+    {
+        if (!WB3CWizard.IsFirtStep())
+            WB3CWizard.GoToPrev();
+    }
+
+    private async Task HandleNext()
+    {
+        UserWizardModel newWizardState = UserWizardState.CurrentState ?? new();
+
+        var stepHandlers = new Dictionary<int, Func<UserWizardModel, Task>>
+                    {
+                        { 1, HandleEnterCredentialStep },
+                        { 2, HandleShowDetailCredential },
+                        { 3, HandleDestinationBC },
+                        { 4, HandlePaymentForm },
+                        { 5, _ => HandleNFTStep() }
+                    };
+
+        if (stepHandlers.TryGetValue(WB3CWizard.CurrentStep, out var handler))
+            await handler(newWizardState);
+        else
+            throw new InvalidOperationException($"Step {WB3CWizard.CurrentStep} is not recognized.");
+    }
+
+    private void SetCurrentStepAndGoToNext() 
+    {
+        WB3CWizard.SetCurrentStepCompleted();
+        WB3CWizard.GoToNext();
+    }
+
+    public void Dispose() => UserWizardState.ClearState();
+}

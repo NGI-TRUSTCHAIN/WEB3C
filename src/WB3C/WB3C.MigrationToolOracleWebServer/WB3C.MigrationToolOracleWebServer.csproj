@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UserSecretsId>4d4b23c9-5dd4-4310-ab06-733e10878b14</UserSecretsId>
+		<DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="AWSSDK.SecretsManager" Version="3.7.400.132" />
+		<PackageReference Include="BcSoft.PaymentLibrary" Version="0.2.0" />
+		<PackageReference Include="Hangfire" Version="1.8.18" />
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.4" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.4">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.4">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="9.4.0" />
+		<PackageReference Include="Microsoft.Extensions.ServiceDiscovery" Version="9.2.0" />
+		<PackageReference Include="PuppeteerSharp" Version="20.1.3" />
+		<PackageReference Include="Scriban" Version="6.2.0" />
+		<PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+		<PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\WB3C.BridgeChain\WB3C.BridgeChain.csproj" />
+		<ProjectReference Include="..\WB3C.Common\WB3C.Common.csproj" />
+		<ProjectReference Include="..\WB3C.DataAccess\WB3C.DataAccess.csproj" />
+	</ItemGroup>
+
+</Project>

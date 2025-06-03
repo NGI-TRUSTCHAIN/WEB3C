@@ -1,0 +1,23 @@
+﻿@inject IStorageService LocalStorage
+
+@inherits LayoutComponentBase
+
+<ToastNotification />
+<div class="flex flex-col h-screen">
+    <Navbar />
+    <div class="flex flex-col flex-grow overflow-y-auto overflow-x-hidden scrollbar relative">
+        <main class="flex flex-grow items-center justify-center px-4 md:px-8 xl:px-16 w-full pb-20">
+            @Body
+        </main>
+        <Footer />
+    </div>
+</div>
+
+@code 
+{
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            await LocalStorage.Clear();
+    }
+}

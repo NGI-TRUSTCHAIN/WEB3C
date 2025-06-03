@@ -1,0 +1,23 @@
+﻿:root {
+    /* ACCENT COLORSTYLE */
+    --accent-beige: #F2EFBD;
+    --accent-green: #CCE221;
+    /* BRAND COLORSTYLE */
+    --brand-blue-primary: #22283E;
+    --brand-blue-secondary: #081459;
+    --brand-light-blue-primary: #09A1FF;
+    --brand-light-blue-secondary: #4ABFD9;
+    --brand-green: #83A603;
+    --brand-light-green: #8DDBA9;
+    /* SEMANTIC COLORSTYLE */
+    --semantic-success: #83A603;
+    --semantic-info: #09A1FF;
+    --semantic-warning: #D9CB04;
+    --semantic-error: #F0776E;
+    /* NEUTRAL COLORSTYLE */
+    --neutral-black: #222222;
+    --neutral-light-gray: #F7F7F7;
+    --neutral-white: #FFFFFF;
+    --neutral-dark-gray: #ABB7C2;
+    --neutral-gray: #BDC8C4;
+}

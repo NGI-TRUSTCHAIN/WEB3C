@@ -1,0 +1,341 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="403Title" xml:space="preserve">
+    <value>403 - Forbidden</value>
+  </data>
+  <data name="400Title" xml:space="preserve">
+    <value>Resource not found</value>
+  </data>
+  <data name="DashboardTitle" xml:space="preserve">
+    <value>Trust Chain Service Dashboard</value>
+  </data>
+  <data name="403Subtitle" xml:space="preserve">
+    <value>We're sorry, access to this resource is currently denied!</value>
+  </data>
+  <data name="404Title" xml:space="preserve">
+    <value>404 - Page Not Found</value>
+  </data>
+  <data name="404Subtitle" xml:space="preserve">
+    <value>&lt;p&gt;Ops! This page doesn't exist!&lt;/p&gt;&lt;p&gt;Click the button below to return to &lt;b&gt;Dashboard&lt;/b&gt;.&lt;/p&gt;</value>
+  </data>
+  <data name="500Title" xml:space="preserve">
+    <value>500 - Server error</value>
+  </data>
+  <data name="500Content" xml:space="preserve">
+    <value>&lt;p&gt;Try to refresh this page or feel free to contact us if the problem persists with the following correlation Id: {0}.&lt;/p&gt;</value>
+  </data>
+  <data name="500Subtitle" xml:space="preserve">
+    <value>Oops, something went wrong!</value>
+  </data>
+  <data name="Footer" xml:space="preserve">
+    <value>© Trust Chain Service Dashboard - All rights reserved</value>
+  </data>
+  <data name="WizardPrev" xml:space="preserve">
+    <value>Prev</value>
+  </data>
+  <data name="WizardNext" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Ops, an error occoured: {0}</value>
+  </data>
+  <data name="UtilsContinue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="PaymentConfirm" xml:space="preserve">
+    <value>Payment successfully completed!</value>
+  </data>
+  <data name="PaymentConfirmDescription" xml:space="preserve">
+    <value>&lt;p&gt;A receipt for the payment of your order number &lt;b&gt;{0}&lt;/b&gt; will be sent to you via email shortly.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;You can now proceed to replicate the NFT Data.&lt;/b&gt;&lt;/p&gt;</value>
+  </data>
+  <data name="UtilsRetry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="UtilsDashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="PaymentError" xml:space="preserve">
+    <value>Payment denied!</value>
+  </data>
+  <data name="PaymentRifiutato" xml:space="preserve">
+    <value>Payment denied!</value>
+  </data>
+  <data name="PaymentAnnullato" xml:space="preserve">
+    <value>Payment cancelled!</value>
+  </data>
+  <data name="PaymentErrorDescription" xml:space="preserve">
+    <value>&lt;p&gt;An error occoured while processing the payment. &lt;/p&gt;
+&lt;p&gt;Retry the payment or return to &lt;b&gt;Dashboard&lt;/b&gt; and try again later.&lt;/p&gt;</value>
+  </data>
+  <data name="ToastWarning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="ToastInfo" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="ToastSuccess" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="ToastError" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="UnauthorizedTitle" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="UnauthorizedSubtitle" xml:space="preserve">
+    <value>You do not have permission to view this page.</value>
+  </data>
+  <data name="WizardStepStatusDescriptionActive" xml:space="preserve">
+    <value>In Progress</value>
+  </data>
+  <data name="WizardStepStatusDescriptionDisabled" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="WizardStepStatusDescriptionCompleted" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="WizardStepOneLabel" xml:space="preserve">
+    <value>Enter credential Info</value>
+  </data>
+  <data name="WizardStepTwoLabel" xml:space="preserve">
+    <value>Credential Details</value>
+  </data>
+  <data name="WizardStepThreeLabel" xml:space="preserve">
+    <value>Select Destination Blockchain</value>
+  </data>
+  <data name="WizardStepFourLabel" xml:space="preserve">
+    <value>Payment Info</value>
+  </data>
+  <data name="WizardStepFiveLabel" xml:space="preserve">
+    <value>Replicate NFT Data</value>
+  </data>
+  <data name="WizardStepCurrent" xml:space="preserve">
+    <value>Step {0} of {1}</value>
+  </data>
+  <data name="IdentifierRequired" xml:space="preserve">
+    <value>(*) Field Required</value>
+  </data>
+  <data name="CredentialFormBadgeUrl" xml:space="preserve">
+    <value>Enter your badge url</value>
+  </data>
+  <data name="CredentialFormSource" xml:space="preserve">
+    <value>Enter your source credential</value>
+  </data>
+  <data name="StorageLoadError" xml:space="preserve">
+    <value>Ops, an error occoured while retrieving the state</value>
+  </data>
+  <data name="StorageSetError" xml:space="preserve">
+    <value>Ops, an error occoured while setting the state</value>
+  </data>
+  <data name="StorageDeleteError" xml:space="preserve">
+    <value>Ops, an error occoured while deleting the state</value>
+  </data>
+  <data name="BaseErrorMessage" xml:space="preserve">
+    <value>Ops, an error occoured!</value>
+  </data>
+  <data name="PaymentStateError" xml:space="preserve">
+    <value>An error occoured while rretrieving the parameters to complete your payment</value>
+  </data>
+  <data name="EthereumDescription" xml:space="preserve">
+    <value>With supporting text below as a natural lead-in to additional content</value>
+  </data>
+  <data name="PolygonDescription" xml:space="preserve">
+    <value>With supporting text below as a natural lead-in to additional content</value>
+  </data>
+  <data name="BCAssetName" xml:space="preserve">
+    <value>Asset Name</value>
+  </data>
+  <data name="BCAssetID" xml:space="preserve">
+    <value>Asset ID</value>
+  </data>
+  <data name="BCUnitName" xml:space="preserve">
+    <value>Unit Name</value>
+  </data>
+  <data name="BCSender" xml:space="preserve">
+    <value>Sender</value>
+  </data>
+  <data name="BCReceiver" xml:space="preserve">
+    <value>Receiver</value>
+  </data>
+  <data name="InvalidBadgeUrl" xml:space="preserve">
+    <value>Invalid URL</value>
+  </data>
+  <data name="BadgeUrlDescription" xml:space="preserve">
+    <value>We'll never share your credential with anyone else</value>
+  </data>
+  <data name="InvalidEmailFormat" xml:space="preserve">
+    <value>Invalid email address</value>
+  </data>
+  <data name="ChooseCredentialSubtitle" xml:space="preserve">
+    <value>Select your favourite chain from the following card lists.</value>
+  </data>
+  <data name="PaymentFormSubtitle" xml:space="preserve">
+    <value>Select your payment method.</value>
+  </data>
+  <data name="PaymentFormTargetBlockChain" xml:space="preserve">
+    <value>Target Blockchain Selected</value>
+  </data>
+  <data name="PaymentFormCreditCard" xml:space="preserve">
+    <value>CreditCard</value>
+  </data>
+  <data name="PaymentFormEmailLabel" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="PaymentFormEmailPlaceholder" xml:space="preserve">
+    <value>Enter Email</value>
+  </data>
+  <data name="PaymentFormNameLabel" xml:space="preserve">
+    <value>Name / Company name</value>
+  </data>
+  <data name="PaymentFormNamePlaceholder" xml:space="preserve">
+    <value>Enter name / company name</value>
+  </data>
+  <data name="NFTTransactionTitle" xml:space="preserve">
+    <value>NFT TRANSACTION {0} on {1}</value>
+  </data>
+  <data name="NFTTransactionTitleSuccess" xml:space="preserve">
+    <value>in progress</value>
+  </data>
+  <data name="NFTTransactionTitleError" xml:space="preserve">
+    <value>error</value>
+  </data>
+  <data name="NFTTransactionSubtitleSuccess" xml:space="preserve">
+    <value>Click the following link to view the transaction:</value>
+  </data>
+  <data name="NFTTransactionSubtitleError" xml:space="preserve">
+    <value>Your payment has been refunded due to an NFT creation failure.</value>
+  </data>
+  <data name="NFTTransactionDescriptionSuccess" xml:space="preserve">
+    <value>We have sent you a confirmation email with further information.</value>
+  </data>
+  <data name="NFTTransactionDescriptionError" xml:space="preserve">
+    <value>No assets were generated, and you will receive an email confirmation regarding the refund.</value>
+  </data>
+  <data name="NFTTransactionLinkLabel" xml:space="preserve">
+    <value>Open in {0}</value>
+  </data>
+  <data name="EncryptionError" xml:space="preserve">
+    <value>Input cannot be empty.</value>
+  </data>
+  <data name="PaymentPending" xml:space="preserve">
+    <value>Payment pending</value>
+  </data>
+</root>

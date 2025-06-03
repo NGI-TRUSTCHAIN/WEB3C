@@ -1,0 +1,17 @@
+﻿li {
+    cursor: pointer;
+    color: var(--brand-light-blue-secondary);
+    border-bottom: 3px solid var(--brand-light-blue-secondary);
+    color: var(--light-blue-secondary);
+    opacity: 0.5;
+}
+    li:hover {
+        color: var(--brand-light-blue-secondary);
+        border-color: var(--brand-light-blue-secondary);
+    }
+
+li.active {
+    color: var(--brand-light-blue-primary);
+    border-bottom: 3px solid var(--brand-light-blue-primary);
+    opacity: 1;
+}

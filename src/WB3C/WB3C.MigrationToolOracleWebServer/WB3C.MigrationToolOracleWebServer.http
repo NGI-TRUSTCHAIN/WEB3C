@@ -1,0 +1,6 @@
+@WB3C.MigrationToolOracleWebServer_HostAddress = http://localhost:5260
+
+GET {{WB3C.MigrationToolOracleWebServer_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

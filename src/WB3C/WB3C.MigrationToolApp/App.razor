@@ -1,0 +1,28 @@
+﻿@inject IStorageService LocalStorage
+@inject IStringLocalizer<Resource> localizer
+
+<ErrorBoundary>
+    <ChildContent>
+        <Router AppAssembly="@typeof(App).Assembly">
+            <Found Context="routeData">
+                <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+                <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+            </Found>
+            <NotFound>
+                <LayoutView Layout="@typeof(StatusLayout)">
+                    <BaseErrorHandler Title="@localizer["404Title"]" Subtitle="@localizer["404Subtitle"]" />
+                </LayoutView>
+            </NotFound>
+        </Router>
+    </ChildContent>
+    <ErrorContent Context="ex">
+        <div class="bg-semantic-error w-full fixed bottom-0">
+            <p class="text-neutral-white">@String.Format(localizer["Error"], ex.Message)</p>
+        </div>
+    </ErrorContent>
+</ErrorBoundary>
+
+@code 
+{
+    protected override async Task OnInitializedAsync() => await LocalStorage.Init();
+}

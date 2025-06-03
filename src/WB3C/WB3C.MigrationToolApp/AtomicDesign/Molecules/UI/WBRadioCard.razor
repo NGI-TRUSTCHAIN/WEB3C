@@ -1,0 +1,26 @@
+﻿<div @onclick="HandleChange" class="cursor-pointer flex flex-col items-center mx-2 p-6 rounded-2xl transition duration-200 ease-in-out max-w-[30rem] @(Option.IsSelected ? "border-brand-light-blue-primary bg-[#08145929]" : "border-neutral-dark-gray bg-[#2222223D]") hover:-translate-y-1 hover:scale-105 hover:shadow-md border">
+    <div class="w-full flex justify-between items-center">
+        <div class="flex flex-row items-center">
+            <InputRadio @bind-Value="Option.Value.Id" @onchange=@HandleChange checked="@Option.IsSelected" disabled="@Option.IsDisabled"
+            class="border-[0.5px] w-6 h-6 border-neutral-white bg-brand-blue-primary" />
+            <span class="pl-2 text-base font-semibold text-neutral-white">@Option.Value.Name</span>
+        </div>
+        <img class="w-12" src="@Option.Value.Logo" />
+    </div>
+    <p class="mt-8 text-sm text-accent-beige">@localizer[$"{Option.Value.Description}"]</p>
+</div>
+
+@code {
+    [Parameter] 
+    public required SelectOptionModel<ChainClientDTO> Option { get; set; }
+    [Parameter] 
+    public EventCallback<Guid> Callback { get; set; }
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+
+    private async Task HandleChange() => await Callback.InvokeAsync(Option.Value.Id);
+}

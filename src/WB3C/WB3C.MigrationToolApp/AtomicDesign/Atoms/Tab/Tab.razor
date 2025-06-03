@@ -1,0 +1,52 @@
+﻿
+@inject NavigationManager Navigation
+
+@implements ITab
+@implements IDisposable
+
+<li role="tab" class="flex-grow flex items-center justify-center cursor-pointer @ActiveCssClass"
+@onclick=@ActivateTab @attributes=@AdditionalAttributes>
+    <div class="inline-flex items-center p-2" title="@Title">
+        @if (IconContent != null)
+        {
+            <div class="mx-1">@IconContent </div>
+        }
+        <label class="text-semibold">@Title</label>
+    </div>
+</li>
+
+@code {
+    [CascadingParameter]
+    public required TabSet ContainerTabSet { get; set; }
+    [Parameter]
+    public String Title { get; set; } = String.Empty;
+    [Parameter]
+    public required RenderFragment ChildContent { get; set; }
+    [Parameter]
+    public RenderFragment? IconContent { get; set; }
+    [Parameter]
+    public EventCallback Callback { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+
+    string ActiveCssClass => ContainerTabSet?.ActiveTab == this ? "active" : String.Empty;
+
+    protected override void OnInitialized() => ContainerTabSet.AddTab(this);
+
+    private void ActivateTab()
+    {
+        ContainerTabSet.SetActivateTab(this);
+        if (Callback.HasDelegate)
+            Callback.InvokeAsync();
+
+        StateHasChanged();
+    }
+
+    public void Dispose() => ContainerTabSet.RemoveTab(this);
+}

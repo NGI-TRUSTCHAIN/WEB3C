@@ -1,0 +1,43 @@
+﻿.cs-toast {
+    display: none;
+    padding: 1rem 1.5rem;
+    color: #fff;
+    z-index: 999;
+    position: absolute;
+    width: 24rem;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    right: 50%;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.0625rem 0.6875rem #11010c33;
+}
+
+@media screen and (min-width: 1024px) {
+    .cs-toast {
+        right: 2rem;
+        left: auto;
+        transform: none;
+    }
+}
+
+.cs-toast-body {
+    display: flex;
+    flex: 1;
+}
+
+.cs-toast-visible {
+    display: flex;
+    flex-direction: row;
+    animation: fadein 1.5s;
+}
+
+@keyframes fadein {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

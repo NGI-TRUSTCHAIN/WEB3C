@@ -1,0 +1,12 @@
+.wb-linkbtn {
+    transition: 0.3s;
+}
+
+    .wb-linkbtn span,
+    .wb-linkbtn:visited span {
+        color: var(--brand-light-blue-primary);
+    }
+
+    .wb-linkbtn:hover span {
+        color: #4da9ff;
+    }

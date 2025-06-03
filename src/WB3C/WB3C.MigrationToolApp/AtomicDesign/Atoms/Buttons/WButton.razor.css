@@ -1,0 +1,50 @@
+﻿.wb-btn {
+    transition: .3s
+}
+
+    .wb-btn.primary {
+        background-color: var(--brand-green)
+    }
+
+        .wb-btn.primary:hover {
+            background-color: #9dc804
+        }
+
+    .wb-btn.outlined {
+        background-color: var(--neutral-white);
+        border: 2px solid var(--brand-green)
+    }
+
+        .wb-btn.outlined:hover {
+            background-color: var(--brand-green)
+        }
+
+    .wb-btn.cancel {
+        background-color: var(--semantic-error)
+    }
+
+        .wb-btn.cancel:hover {
+            background-color: #f3928c
+        }
+
+    .wb-btn.primary span {
+        color: var(--neutral-white)
+    }
+
+    .wb-btn.outlined span {
+        color: var(--brand-green)
+    }
+
+    .wb-btn.outlined:hover span {
+        color: var(--neutral-white)
+    }
+
+    .wb-btn.cancel span {
+        color: var(--neutral-black)
+    }
+
+    .wb-btn:disabled {
+        opacity: .5;
+        pointer-events: none !important;
+        user-select: none !important
+    }

@@ -1,0 +1,54 @@
+﻿@inject WB3CApi WB3CService
+
+@inject UserWizardStateService UserWizardState
+
+@if (BCOptions?.Any() == true && SelectedChainId != Guid.Empty)
+{
+    <p class="text-neutral-white">@localizer["ChooseCredentialSubtitle"]</p>
+    <EditForm Model="@SelectedChainId" class="mt-9 md:mt-10">
+        <DataAnnotationsValidator />
+        <div class="flex flex-col gap-y-6 lg:gap-y-0 gap-x-4 justify-center md:flex-row md:justify-evenly items-center w-full">
+            <InputRadioGroup TValue="Guid" @bind-Value="@SelectedChainId">
+                @foreach (var data in BCOptions)
+                {
+                    <WBRadioCard Option="@data" Callback="HandleRadioChange" />
+                }
+            </InputRadioGroup>
+        </div>
+    </EditForm>
+}
+
+@code {
+    [Parameter]
+    public List<SelectOptionModel<ChainClientDTO>>? BCOptions { get; set; }
+
+    public Guid SelectedChainId { get; set; }
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+
+    protected override void OnInitialized()
+    {
+        if (UserWizardState.CurrentState?.DuplicationRequest != null)
+            SelectedChainId = Guid.Parse(UserWizardState.CurrentState!.DestinationBlockchains!.FirstOrDefault(x => x.IsSelected)!.Value.Id.ToString()!);
+        else 
+            SelectedChainId = Guid.Parse(BCOptions!.FirstOrDefault(x => x.IsSelected)!.Value.Id.ToString());
+
+        StateHasChanged();
+    }
+
+    private void HandleRadioChange(Guid value)
+    {
+        BCOptions?.ForEach(x => x.IsSelected = x.Value.Id == value);
+        SelectedChainId = value;
+
+        StateHasChanged();
+    }
+
+    public bool IsFormValid() => SelectedChainId != Guid.Empty;
+
+    public Guid GetSelectedBlockchain() => SelectedChainId;
+}

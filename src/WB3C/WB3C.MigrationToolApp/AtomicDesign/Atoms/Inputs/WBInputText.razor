@@ -1,0 +1,106 @@
+﻿<div class="relative">
+    <InputText @oninput="OnInputChange"
+    id="@_id"
+    name="@_id"
+    @bind-Value="Value"
+    @attributes="AdditionalAttributes"
+    placeholder="@Placeholder"
+    class="@GetComputedClass()"
+    aria-labelledby="@($"{_id}-label")"
+    aria-describedby="@GetDescribedById()"
+    aria-invalid="@(Status == InputTextStatusEnum.ERROR ? "true" : "false")" />
+
+    <label id="@($"{_id}-label")"
+    for="@_id"
+    class="absolute text-base text-neutral-dark-gray bg-brand-blue-primary duration-300 transform scale-75
+                  -translate-y-4 top-2 z-10 origin-[0] mx-2 px-2 pointer-events-none peer-placeholder-shown:opacity-0
+                  peer-focus:opacity-100 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 start-1
+                  @LabelTextColorByState(Status)">
+        @Label
+    </label>
+
+    @if (Status == InputTextStatusEnum.ERROR)
+    {
+        <p id="@($"{_id}-error")" class="mt-1 text-base text-semantic-error">@ValidationMessage</p>
+    }
+
+    @if (!string.IsNullOrEmpty(Description))
+    {
+        <p id="@($"{_id}-desc")" class="mt-1 text-base text-accent-beige">@Description</p>
+    }
+</div>
+
+
+@code {
+    [Parameter]
+    public required string Label { get; set; }
+    [Parameter]
+    public required string Placeholder { get; set; }
+    [Parameter]
+    public string? Description { get; set; }
+    [Parameter]
+    public string? ValidationMessage { get; set; }
+    [Parameter]
+    public InputTextStatusEnum Status { get; set; } = InputTextStatusEnum.NEUTRAL;
+    [Parameter]
+    public EventCallback<ChangeEventArgs> OnInputChanged { get; set; }
+    [Parameter]
+    public EventCallback<string> ValueChanged { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private readonly string _id = HTMLUtils.GenerateHighEntropyId();
+    private string? _value;
+
+    [Parameter]
+    public string? Value
+    {
+        get => _value;
+        set
+        {
+            if (_value != value)
+            {
+                ValueChanged.InvokeAsync(value);
+            }
+            _value = value;
+        }
+    }
+
+    private async Task OnInputChange(ChangeEventArgs e) => await OnInputChanged.InvokeAsync(e);
+
+    private string GetComputedClass()
+    {
+        string baseClass = "peer block px-2.5 pb-2.5 pt-4 w-full text-base rounded-sm bg-brand-blue-primary appearance-none focus:outline-none focus:ring-0";
+
+        string statusClass = Status switch
+        {
+            InputTextStatusEnum.NEUTRAL => "text-neutral-dark-gray border-neutral-dark-gray focus:border-neutral-dark-gray",
+            InputTextStatusEnum.ERROR => "text-neutral-dark-gray border-semantic-error focus:border-semantic-error",
+            InputTextStatusEnum.SUCCESS => "text-neutral-white border-semantic-success focus:border-semantic-success",
+            _ => "text-neutral-dark-gray border-neutral-dark-gray focus:border-neutral-dark-gray"
+        };
+
+        return $"{baseClass} {statusClass}";
+    }
+
+    private string GetDescribedById()
+    {
+        var ids = new List<string>();
+
+        if (Status == InputTextStatusEnum.ERROR)
+            ids.Add($"{_id}-error");
+
+        if (!string.IsNullOrEmpty(Description))
+            ids.Add($"{_id}-desc");
+
+        return string.Join(" ", ids);
+    }
+
+    private string LabelTextColorByState(InputTextStatusEnum status) => status switch
+    {
+        InputTextStatusEnum.NEUTRAL => "text-neutral-dark-gray peer-focus:text-neutral-dark-gray",
+        InputTextStatusEnum.ERROR => "text-semantic-error peer-focus:text-semantic-error",
+        InputTextStatusEnum.SUCCESS => "text-semantic-success peer-focus:text-semantic-success",
+        _ => "text-neutral-dark-gray"
+    };
+}

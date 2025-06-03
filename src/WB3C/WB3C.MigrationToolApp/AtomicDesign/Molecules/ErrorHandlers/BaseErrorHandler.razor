@@ -1,0 +1,28 @@
+﻿@inject NavigationManager Navigation
+
+<StatusContent Title="@Title" Description="@((MarkupString)$"{Subtitle}\n{Content}")" Status="StatusContentEnum.ERROR">
+    <ChildContent>
+        <div class="mt-10">
+            <WButton Label="@localizer["UtilsDashboard"]"
+                     BtnType="BtnTypeEnum.PRIMARY"
+                     Callback="@NavigateTo" />
+        </div>
+    </ChildContent>
+</StatusContent>
+
+@code {
+    [Parameter]
+    public required String Title { get; set; }
+    [Parameter]
+    public required String Subtitle { get; set; }
+    [Parameter]
+    public String Content { get; set; } = String.Empty;
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+
+    protected void NavigateTo() => Navigation.NavigateTo("/dashboard", false);
+}

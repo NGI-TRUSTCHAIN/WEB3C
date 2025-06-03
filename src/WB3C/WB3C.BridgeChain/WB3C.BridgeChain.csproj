@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Algorand2" Version="2.0.0.2024051911" />
+		<PackageReference Include="Microsoft.Extensions.Options" Version="9.0.4" />
+		<PackageReference Include="Nethereum.Contracts" Version="4.29.0" />
+		<PackageReference Include="Nethereum.Web3" Version="4.29.0" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="Pinata.Client" Version="1.0.0" />
+		<PackageReference Include="SixLabors.ImageSharp" Version="3.1.7" />
+	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\WB3C.Common\WB3C.Common.csproj" />
+	  <ProjectReference Include="..\WB3C.DataAccess\WB3C.DataAccess.csproj" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+﻿.wv-content {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.wv-main {
+    overflow-x: hidden;
+    overflow-y: auto;
+}

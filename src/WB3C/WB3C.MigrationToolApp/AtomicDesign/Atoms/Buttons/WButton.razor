@@ -1,0 +1,32 @@
+﻿
+<button title="@Label"
+type="@(EnumUtils.GetEnumMemberValue(typeof(BtnHTMLTypeEnum), BtnHTMLType))"
+class="m-2 p-2 block w-[10rem] h-[2.5rem] rounded-lg wb-btn @(EnumUtils.GetEnumMemberValue(typeof(BtnTypeEnum), BtnType))"
+@onclick="@HandleClick" @attributes="@AdditionalAttributes">
+    <span class="flex items-center justify-center text-[0.9rem] font-semibold">@Label</span>
+</button>
+
+@code {
+    [Parameter]
+    public required string Label { get; set; } = String.Empty;
+    [Parameter]
+    public required BtnTypeEnum BtnType { get; set; }
+    [Parameter]
+    public BtnHTMLTypeEnum BtnHTMLType { get; set; } = BtnHTMLTypeEnum.BUTTON;
+    [Parameter]
+    public required EventCallback Callback { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+
+    protected async Task HandleClick(MouseEventArgs e)
+    {
+        if (e.Button != 0 || e.Detail > 1) return;
+        await Callback.InvokeAsync();
+    }
+}

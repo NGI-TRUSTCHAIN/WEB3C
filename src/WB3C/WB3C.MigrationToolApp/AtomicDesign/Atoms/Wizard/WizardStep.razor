@@ -1,0 +1,28 @@
+﻿@if (ParentModel != null)
+{
+    @if (IsCurrentStep)
+    {
+        <div class="w-full lg:px-14 mt-9 md:mt-10">
+            @ChildContent
+        </div>
+    }
+}
+
+@code {
+    [CascadingParameter]
+    protected internal Wizard ParentModel { get; set; } = default!;
+
+    [Parameter]
+    public int StepNumber { get; set; }
+
+    [Parameter]
+    public required RenderFragment ChildContent { get; set; }
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+
+    private bool IsCurrentStep => ParentModel.WizardModel.CurrentStep == StepNumber;
+}

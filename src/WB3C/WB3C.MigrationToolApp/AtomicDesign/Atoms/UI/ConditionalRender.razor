@@ -1,0 +1,23 @@
+﻿@if (Condition)
+{
+    @ChildContent
+}
+else
+{
+    @ElseContent
+}
+
+@code {
+    [Parameter]
+    public Boolean Condition { get; set; }
+    [Parameter]
+    public required RenderFragment ChildContent { get; set; }
+    [Parameter]
+    public required RenderFragment ElseContent { get; set; }
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+}

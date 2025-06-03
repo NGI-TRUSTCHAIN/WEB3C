@@ -1,0 +1,107 @@
+﻿@page "/payment/cancel"
+@page "/payment/cancel/{OrderId}"
+
+@inject WB3CApi WB3CService
+@inject PaymentApi PaymentService
+
+@inject ToastService ToastService
+
+@inject DuplicationRequestStateService DuplicationRequestService
+
+@inject NavigationManager Navigation
+
+@layout StatusLayout
+
+<ConditionalRender Condition="@IsLoading">
+    <ChildContent>
+        <StatusContent Title="@localizer["PaymentError"]"
+        Description="@((MarkupString)localizer["PaymentErrorDescription"].Value)"
+        Status="StatusContentEnum.ERROR">
+            <ChildContent>
+                <div class="flex flex-row items-center justify-center mt-10 gap-x-2 sm:gap-x-4 lg:gap-x-10">
+                    <WButton Label="@localizer["UtilsRetry"]"
+                    BtnType="BtnTypeEnum.CANCEL"
+                    Callback="@HandleRetry" />
+                    <WButton Label="@localizer["UtilsDashboard"]"
+                    BtnType="BtnTypeEnum.PRIMARY"
+                    Callback="@(() => Navigation.NavigateTo("/dashboard"))" />
+                </div>
+            </ChildContent>
+        </StatusContent>
+    </ChildContent>
+    <ElseContent>
+        <Loader ShowLoader="@IsLoading" />
+    </ElseContent>
+</ConditionalRender>
+
+@code {
+    [Parameter]
+    public string OrderId { get; set; } = String.Empty;
+
+    private Boolean IsLoading { get; set; } = true;
+
+    string? DuplicationRequestId = String.Empty;
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+
+    private string GetTitle()
+    {
+        var uri = new Uri(Navigation.Uri);
+        var queryString = uri.Query;
+
+        if (!String.IsNullOrEmpty(queryString))
+        {
+            var parameters = queryString.TrimStart('?').Split('&');
+            foreach (var param in parameters)
+            {
+                var keyValue = param.Split('=');
+                if (keyValue.Length == 2 && keyValue[0] == "status")
+                {
+                    StatoPagamentoEnum reasonEnum = (StatoPagamentoEnum)Enum.Parse(typeof(StatoPagamentoEnum), Uri.UnescapeDataString(keyValue[1]), true);
+                    return localizer[$"Payment{reasonEnum.ToString()}"];
+                }
+            }
+        }
+
+        return localizer["PaymentError"];
+    }
+
+    private async Task HandleRetry() 
+    {
+        IsLoading = true;
+        
+        DuplicationRequestId = await DuplicationRequestService.LoadState();
+
+        if (String.IsNullOrEmpty(DuplicationRequestId))
+        {
+            IsLoading = false;
+            ToastService.ShowToast(localizer["PaymentStateError"], ToastLevelEnum.ERROR);
+        }
+
+        var userRequest = await WB3CService.GetUserDuplicationRequest(Guid.Parse(DuplicationRequestId!));
+        if (userRequest == null) {
+            ToastService.ShowToast(localizer["PaymentStateError"], ToastLevelEnum.ERROR);
+            return;
+        }
+
+        RequestPaymentDTO request = new RequestPaymentDTO()
+            {
+                DuplicationRequestId = Guid.Parse(DuplicationRequestId!),
+                SelectedBlockchain = Guid.Parse(userRequest.DestinationChainId.ToString()!),
+                NameCompanyName = userRequest.UserNameCompany!,
+                MailUser = userRequest.UserEmail!
+            };
+
+        var response = await PaymentService.GetCheckoutUrl(request);
+        if (!String.IsNullOrEmpty(response))
+            Navigation.NavigateTo(response);
+        else ToastService.ShowToast(localizer["Error"], ToastLevelEnum.ERROR);
+
+        IsLoading = false;
+        await InvokeAsync(StateHasChanged);
+    }
+}

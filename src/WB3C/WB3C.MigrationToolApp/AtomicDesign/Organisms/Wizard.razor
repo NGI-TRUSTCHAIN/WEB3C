@@ -1,0 +1,99 @@
+﻿@using WB3C.MigrationToolApp.AtomicDesign.Atoms.SVG.Wizard
+
+@if (WizardModel != null)
+{
+    <CascadingValue Value="this">
+        <div class="flex flex-col w-full">
+            <div class="flex lg:gap-4 lg:p-4">
+                @foreach (var step in WizardModel.StepStates)
+                {
+                    var stepStatus = step.Value.Status.ToString().ToCapitalized();
+                    var stepStatusDescription = localizer[$"WizardStepStatusDescription{stepStatus}"];
+                    var stepWidth = (100 / WizardModel.TotalSteps) - 5;
+
+                    <div class="hidden lg:flex flex-col flex-1 basis-[@(stepWidth)%]">
+                        <div class="flex flex-row items-center w-full">
+                            <WizardStepperSelector IconType="step.Value.Status" />
+                            @if (step.Key != WizardModel.TotalSteps)
+                            {
+                                <div class="ml-4 flex-grow h-[.5px] bg-neutral-white"></div>
+                            }
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="mt-4 text-xs text-neutral-white">Step @(step.Key)</span>
+                            <span class="text-sm font-medium text-neutral-white mb-2">@(step.Value.Label)</span>
+                            <span class="text-sm @(StepperTextColorByState(step.Value.Status))">@stepStatusDescription</span>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="flex lg:hidden flex-row w-full justify-end relative mb-8">
+                <div class="flex flex-col absolute top-0 left-0">
+                    <span class="text-sm text-neutral-white mb-1">@(localizer["WizardStepCurrent", WizardModel.CurrentStep, WizardModel.TotalSteps])</span>
+                    <span class="text-sm text-neutral-dark-gray">@(WizardModel.StepStates[WizardModel.CurrentStep].Label)</span>
+                </div>
+                <div class="flex flex-row gap-4">
+                    @foreach (var step in WizardModel.StepStates)
+                    {
+                        <WizardStepperSelector IconType="step.Value.Status" />
+                    }
+                </div>
+            </div>
+
+            <div class="lg:px-4 py-4">
+                <Loader ShowLoader="@IsLoading" IsFullScreen="false" />
+                @if(!IsLoading) 
+                {
+                    @ChildContent
+                }
+            </div>
+
+            <div class="flex justify-center items-center lg:p-4">
+                @if (WizardModel.CurrentStep > 1 && !WizardModel.IsLastStep())
+                {
+                    <WButton disabled="@IsLoading"
+                             Label="@localizer["WizardPrev"]"
+                             BtnType="BtnTypeEnum.OUTLINED"
+                             BtnHTMLType="BtnHTMLTypeEnum.BUTTON"
+                             Callback=HandlePrev />
+                }
+
+                <WButton disabled="@IsLoading"
+                         Label="@GetNextButtonLabel()"
+                         BtnType="BtnTypeEnum.PRIMARY"
+                         BtnHTMLType="BtnHTMLTypeEnum.BUTTON"
+                         Callback="HandleNext" />
+            </div>
+        </div>
+    </CascadingValue>
+}
+
+@code {
+    [Parameter]
+    public required WizardModel WizardModel { get; set; }
+    [Parameter]
+    public required RenderFragment ChildContent { get; set; }
+    [Parameter]
+    public EventCallback HandleNext { get; set; }
+    [Parameter]
+    public EventCallback HandlePrev { get; set; }
+    [Parameter]
+    public Boolean IsLoading { get; set; } = false;
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+
+    private string StepperTextColorByState(StepStateEnum iconType) => iconType switch
+    {
+        StepStateEnum.ACTIVE => "text-brand-light-blue-secondary",
+        StepStateEnum.COMPLETED => "text-accent-green",
+        StepStateEnum.DISABLED => "text-neutral-dark-gray",
+        _ => "text-neutral-white"
+    };
+
+    private string GetNextButtonLabel() => WizardModel.IsLastStep() ? localizer["UtilsDashboard"] : localizer["WizardNext"];
+}

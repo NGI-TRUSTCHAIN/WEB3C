@@ -1,0 +1,33 @@
+﻿@page "/payment/confirm/{OrderId}"
+
+@inject NavigationManager Navigation
+
+@layout StatusLayout
+
+<StatusContent Title="@localizer["PaymentConfirm"]"
+               Description="@((MarkupString)(String.Format(localizer["PaymentConfirmDescription"].Value, OrderId)))"
+               Status="StatusContentEnum.SUCCESS">
+    <ChildContent>
+        <div class="mt-10">
+            <WButton Label="@localizer["UtilsContinue"]"
+                     BtnType="BtnTypeEnum.PRIMARY"
+                     Callback="@HandleContinue" />
+        </div>
+    </ChildContent>
+</StatusContent>
+
+@code {
+    [Parameter]
+    public string OrderId { get; set; } = String.Empty;
+
+    string? DuplicationRequestId = String.Empty;
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+
+    private void HandleContinue() => Navigation.NavigateTo("/dashboard");
+
+}

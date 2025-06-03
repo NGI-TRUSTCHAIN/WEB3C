@@ -1,0 +1,21 @@
+﻿@page "/internalError/{CorrelationId}"
+
+@layout StatusLayout
+
+<BaseErrorHandler Title="@localizer["500Title"]" Subtitle="@localizer["500Subtitle"]" Content="@Recipient" />
+
+@code {
+    [Parameter]
+    public String? CorrelationId { get; set; }
+
+    string Recipient = String.Empty;
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        if (!String.IsNullOrEmpty(CorrelationId))
+             Recipient = String.Format(localizer["500Content"], CorrelationId);
+
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+}

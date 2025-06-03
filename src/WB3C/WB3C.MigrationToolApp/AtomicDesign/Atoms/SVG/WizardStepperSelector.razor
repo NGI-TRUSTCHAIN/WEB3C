@@ -1,0 +1,34 @@
+﻿@using WB3C.MigrationToolApp.AtomicDesign.Atoms.SVG.Wizard
+
+<div class="stepper-icon @(StepperIconClassByState(IconType))">
+    @if (IconType == StepStateEnum.ACTIVE)
+    {
+        <div class="circle"></div>
+    } else if (IconType == StepStateEnum.COMPLETED) {
+        <SVGHolder Width="16" Height="16" viewBox="0 0 16 16">
+            <StepperCompleted Color="#FFFFFF" />
+        </SVGHolder>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public StepStateEnum IconType { get; set; }
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+
+    private string StepperIconClassByState(StepStateEnum iconType)
+    {
+        return iconType switch
+        {
+            StepStateEnum.ACTIVE => "active",
+            StepStateEnum.COMPLETED => "completed",
+            StepStateEnum.DISABLED => "disabled",
+            _ => string.Empty,
+        };
+    }
+}

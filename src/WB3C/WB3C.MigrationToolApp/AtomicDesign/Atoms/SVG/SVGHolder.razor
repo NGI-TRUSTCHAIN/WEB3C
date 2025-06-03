@@ -1,0 +1,20 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="@Width" height="@Height" @attributes=@AdditionalAttributes>
+    @ChildContent
+</svg>
+
+@code {
+    [Parameter]
+    public string Width { get; set; } = String.Empty;
+    [Parameter]
+    public string Height { get; set; } = String.Empty;
+    [Parameter]
+    public required RenderFragment ChildContent { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+}

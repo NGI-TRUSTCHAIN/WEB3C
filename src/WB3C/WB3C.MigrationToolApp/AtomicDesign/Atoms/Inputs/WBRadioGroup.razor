@@ -1,0 +1,53 @@
+﻿@typeparam TValue
+
+<div class="p-2">
+    <InputRadioGroup Value="@SelectedOption" ValueExpression="@(()=> SelectedOption)"
+                     ValueChanged="@((TValue value) => OnValueChanged(value))">
+        <div class="flex flex-row items-center">
+            @if (Options != null && Options.Count() > 0)
+            {
+                @foreach (var option in Options)
+                {
+                    <div class="px-1 flex flex-row items-center">
+                        <InputRadio Value="@option.Value"
+                                    checked="@option.IsSelected"
+                                    disabled="@option.IsDisabled"
+                                    title="@option.Label"
+                                    class="@CSSClass(option.IsDisabled)" />
+                        <p class="ms-2 text-sm">@option.Label</p>
+                    </div>
+
+                }
+            }
+        </div>
+    </InputRadioGroup>
+</div>
+
+@code {
+    [Parameter]
+    public required List<SelectOptionModel<TValue>> Options { get; set; }
+    [Parameter]
+    public TValue? SelectedOption { get; set; }
+    [Parameter]
+    public EventCallback<TValue?> SelectedOptionChanged { get; set; }
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+
+    private async Task OnValueChanged(TValue? value)
+    {
+        if (value != null)
+        {
+            SelectedOption = value;
+            await SelectedOptionChanged.InvokeAsync(SelectedOption);
+        }
+    }
+    private string CSSClass(bool IsDisabled)
+    {
+        return "bg-neutral-white ring-1 ring-brand-primary focus:ring-brand-primary"
+               + (IsDisabled ? "select-none" : "cursor-pointer");
+    }
+}

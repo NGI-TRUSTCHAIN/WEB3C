@@ -1,0 +1,48 @@
+﻿@inject NavigationManager Navigation
+
+<CascadingValue Value=this>
+    <div class="p-2 flex-col h-full flex @WrapperCSS">
+        <ul role="tablist" class="justify-center text-center w-full flex font-medium">
+            @ChildContent
+        </ul>
+        <div class="md:px-4 py-6 w-full h-full" role="tabpanel">
+            @ActiveTab?.ChildContent
+        </div>
+    </div>
+</CascadingValue>
+
+@code {
+    [Parameter]
+    public required RenderFragment ChildContent { get; set; }
+    [Parameter]
+    public string? WrapperCSS { get; set; } = String.Empty;
+
+    public ITab ActiveTab { get; private set; }
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        parameters.SetParameterProperties(this);
+        await base.SetParametersAsync(ParameterView.Empty);
+    }
+
+    public void AddTab(ITab tab)
+    {
+        if (ActiveTab == null)
+            SetActivateTab(tab);
+    }
+
+    public void RemoveTab(ITab tab)
+    {
+        if (ActiveTab == tab)
+            SetActivateTab(null!);
+    }
+
+    public void SetActivateTab(ITab tab)
+    {
+        if (ActiveTab != tab)
+        {
+            ActiveTab = tab;
+            StateHasChanged();
+        }
+    }
+}

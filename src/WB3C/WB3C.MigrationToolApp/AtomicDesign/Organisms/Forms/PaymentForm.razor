@@ -1,0 +1,125 @@
+﻿@inject UserWizardStateService UserWizardState
+
+@if (TargetBC != null)
+{
+    <div class="flex flex-col gap-4">
+        <div class="flex flex-row items-center gap-4">
+            <img class="w-12" src="@TargetBC.Logo" />
+            <div class="flex flex-col gap-1">
+                <label class="text-semibold text-accent-green">@TargetBC.Name</label>
+                <span class="font-xxs md:font-xs text-neutral-light-gray ">@localizer["PaymentFormTargetBlockChain"]</span>
+            </div>
+        </div>
+        <p class="text-neutral-white">@localizer["PaymentFormSubtitle"]</p>
+    </div>
+}
+
+<TabSet WrapperCSS="mt-9 md:mt-10">
+    <Tab Title="@localizer["PaymentFormCreditCard"]">
+        <IconContent>
+            <SVGHolder Width="25" Height="24" viewBox="0 0 25 24">
+                <CreditCardIcon />
+            </SVGHolder>
+        </IconContent>
+        <ChildContent>
+            <div class="flex flex-col gap-6">
+                <WBInputText @bind-Value="FormModel.NameCompanyName"
+                             Label="@localizer["PaymentFormNameLabel"]"
+                             OnInputChanged="@((e) => HandleInputChange(e, nameof(FormModel.NameCompanyName)))"
+                             Status="@GetFieldStatus(nameof(FormModel.NameCompanyName))"
+                             ValidationMessage="@GetValidationMessage(nameof(FormModel.NameCompanyName))"
+                             Placeholder="@($"{localizer["PaymentFormNamePlaceholder"]} (*)")" />
+
+                <WBInputText @bind-Value="FormModel.Email"
+                             Label="@localizer["PaymentFormEmailLabel"]"
+                             OnInputChanged="@((e) => HandleInputChange(e, nameof(FormModel.Email)))"
+                             Status="@GetFieldStatus(nameof(FormModel.Email))"
+                             ValidationMessage="@GetValidationMessage(nameof(FormModel.Email))"
+                             Placeholder="@($"{localizer["PaymentFormEmailPlaceholder"]} (*)")" />
+            </div>
+        </ChildContent>
+    </Tab>
+</TabSet>
+
+@code {
+    public PaymentDataForm FormModel = new();
+
+    private ChainClientDTO? TargetBC = new();
+
+    private List<string>? TouchedFields = default!;
+
+    protected override void OnInitialized()
+    {
+        if (UserWizardState?.CurrentState?.DuplicationRequest != null)
+        {
+            FormModel.NameCompanyName = UserWizardState.CurrentState.DuplicationRequest.UserNameCompany ?? String.Empty;
+            FormModel.Email = UserWizardState.CurrentState.DuplicationRequest.UserEmail ?? String.Empty;
+        }
+
+        if (!AreAllPropertiesNotNull(FormModel))
+            IsFormValid();
+
+        TargetBC = UserWizardState?.CurrentState?.DestinationBlockchains?.FirstOrDefault(x => x.IsSelected)?.Value;
+        StateHasChanged();
+    }
+
+    private bool AreAllPropertiesNotNull(object obj)
+    {
+        return obj.GetType()
+                  .GetProperties()
+                  .All(x => x.GetValue(obj) != null);
+    }
+
+    public void HandleInputChange(ChangeEventArgs e, string propertyName)
+    {
+        TouchedFields ??= new();
+
+        if(!TouchedFields.Contains(propertyName))
+            TouchedFields.Add(propertyName);
+
+        var propertyValue = e.Value?.ToString() ?? String.Empty;
+        var propertyInfo = typeof(PaymentDataForm).GetProperty(propertyName);
+
+        if (propertyInfo == null) return;
+
+        propertyInfo.SetValue(FormModel, propertyValue);
+
+        StateHasChanged();
+    }
+
+    public InputTextStatusEnum GetFieldStatus(string propertyName)
+    {
+        var propertyValue = typeof(PaymentDataForm).GetProperty(propertyName)?.GetValue(FormModel)?.ToString();
+
+        if (TouchedFields == null || !TouchedFields.Any())
+            return InputTextStatusEnum.NEUTRAL;
+
+        return FormUtils.ValidateProperty(FormModel, propertyName, out _)
+            ? InputTextStatusEnum.SUCCESS
+            : InputTextStatusEnum.ERROR;
+    }
+
+    public string? GetValidationMessage(string propertyName)
+    {
+        FormUtils.ValidateProperty(FormModel, propertyName, out var errorMessage);
+        return errorMessage ?? String.Empty;
+    }
+
+    public bool IsFormValid()
+    {
+        var validationResults = new List<ValidationResult>();
+        var validationContext = new ValidationContext(FormModel);
+
+        bool isValid = Validator.TryValidateObject(FormModel, validationContext, validationResults, true);
+
+        if (!isValid)
+        {
+            TouchedFields = new() { nameof(FormModel.NameCompanyName), nameof(FormModel.Email) };
+            StateHasChanged();
+        }
+
+        return isValid;
+    }
+
+    public PaymentDataForm GetFormModel() => FormModel;
+}
