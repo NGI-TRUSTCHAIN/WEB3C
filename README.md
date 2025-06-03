@@ -1,8 +1,7 @@
-**WB3C Project**
-#
-#
+# **WB3C**
+
 # ![](Aspose.Words.24d9bb4a-5b99-42fa-b578-498afa755ce3.001.png)
-# **Functional Analisys**
+
 
 
 ### **1. Introduction**
