@@ -33,7 +33,6 @@ WB3C is a modular and scalable solution designed to manage blockchain operations
 
 2\.2 High level schema 
 ## ![](Aspose.Words.7889f825-a622-4b52-a979-89501ebef6ac.003.png)
-##
 
 ## **3. Backend (Server)**
 ### **Technologies and Languages**
