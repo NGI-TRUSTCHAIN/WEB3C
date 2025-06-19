@@ -181,6 +181,57 @@ The architecture of the Trust Chain platform is modular and scalable, designed t
 The use of the platform involves the application of a transaction fee for each operation that replicates a credential on a blockchain other than Algorand. The cost may vary depending on the selected blockchain. For instance, fees on Ethereum may be higher due to its gas fee structure.
 
 -----
+
+
+### **7. Installation instructions**
+- Clone the repository from Git
+- Open the WB3C.sln file located at src/WB3C/
+- Create a KeyVault on AWS containing the following keys: username, password, encryptionpassword
+- Create a Microsoft SQL Server database named WB3CDB
+
+- When the project is launched for the first time, the migrations will run automatically, creating the base structure of the database and populating the system tables.
+
+- Local configuration in appsettings:
+
+- Set the database connection string under ConnectionStrings:WB3CDBConnectionString with the parameters of the created database
+
+- Configure the MailConfig parameters
+
+- Configure the Seller parameters
+
+- Set the Stripe apikey
+
+- Configure the WB3CSettings parameters
+
+- System tables update:
+
+- Chains table
+
+- Insert the destination chains, making sure to fill in all required fields
+
+- Payment.Parametri table
+
+- Set/add the following parameters:
+
+- CancelURL → URL used by Stripe to redirect the user in case of failed payment (/payment/cancel)
+
+- delaySeconds → Wait time between each request for payment status
+
+- PaymentAttempts → Number of attempts to request payment status from Stripe
+
+- LogLevel → Logging depth for payments
+
+- maxAttempts → Maximum number of attempts to query Stripe for payment status
+
+- SuccessURL → URL used by Stripe to redirect the user in case of successful payment (/payment/redirect)
+
+- TipoPagamento table
+
+- Enable Stripe payments by setting the Abilitato flag to true
+
+###
+
+
 ### **6. Conclusion**
 Trust Chain presents itself as a reliable, scalable, and cutting-edge platform for the multi-chain management and distribution of digital credentials. By integrating modern technologies such as IPFS, smart contracts, and decentralized bridges, the system ensures transparent, secure, and immutable handling of certified data.
 
@@ -188,6 +239,3 @@ The platform’s design prioritizes usability, simplifying the tasks of Supervis
 
 Finally, the modular architecture allows for future expansion to additional blockchains, making Trust Chain a flexible solution ready for the evolution of the Web3 ecosystem.
 ###
-||||
-| :- | :-: | -: |
-
