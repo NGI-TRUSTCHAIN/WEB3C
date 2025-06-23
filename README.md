@@ -34,7 +34,7 @@ The operational flow consists of the following steps:
 
    ![](Aspose.Words.24d9bb4a-5b99-42fa-b578-498afa755ce3.002.png) 
 
-
+#
 
  
 
@@ -76,7 +76,9 @@ The operational flow consists of the following steps:
 
 1. **Transaction Fee Payment**
 
-   ![](Aspose.Words.24d9bb4a-5b99-42fa-b578-498afa755ce3.005.png)Based on the selected blockchains, a fee will be calculated to cover transaction costs. Payment is processed through the Stripe  or Paypal or another payement platforms gateway, ensuring speed and security. Credential visualization on Algorand remains free. During this step, the user will receive a confirmation email including a payment receipt and order number. If replication of the NFT on the target blockchain fails, the system will automatically issue a refund of the transaction fee.
+   ![](Aspose.Words.24d9bb4a-5b99-42fa-b578-498afa755ce3.005.png)
+
+   Based on the selected blockchains, a fee will be calculated to cover transaction costs. Payment is processed through the Stripe  or Paypal or another payement platforms gateway, ensuring speed and security. Credential visualization on Algorand remains free. During this step, the user will receive a confirmation email including a payment receipt and order number. If replication of the NFT on the target blockchain fails, the system will automatically issue a refund of the transaction fee.
 
 
 
@@ -117,7 +119,9 @@ The operational flow consists of the following steps:
 
 1. **Credential Visualization on Target Chain**
 
-   ![](Aspose.Words.24d9bb4a-5b99-42fa-b578-498afa755ce3.009.png)By clicking the link provided in the previous step, the user will be redirected to the selected blockchain’s Distributed Ledger Technology (DLT), where they can view the transaction status and replicated data. The blockchains currently supported for this project are Ethereum and Polygon, allowing users to view operations on their respective explorers: Etherscan (<https://sepolia.etherscan.io/tx/>)and PolygonScan(<https://amoy.polygonscan.com/tx/>).
+   ![](Aspose.Words.24d9bb4a-5b99-42fa-b578-498afa755ce3.009.png)
+
+   By clicking the link provided in the previous step, the user will be redirected to the selected blockchain’s Distributed Ledger Technology (DLT), where they can view the transaction status and replicated data. The blockchains currently supported for this project are Ethereum and Polygon, allowing users to view operations on their respective explorers: Etherscan (<https://sepolia.etherscan.io/tx/>)and PolygonScan(<https://amoy.polygonscan.com/tx/>).
 
 
 
@@ -177,6 +181,57 @@ The architecture of the Trust Chain platform is modular and scalable, designed t
 The use of the platform involves the application of a transaction fee for each operation that replicates a credential on a blockchain other than Algorand. The cost may vary depending on the selected blockchain. For instance, fees on Ethereum may be higher due to its gas fee structure.
 
 -----
+
+
+### **7. Installation instructions**
+- Clone the repository from Git
+- Open the WB3C.sln file located at src/WB3C/
+- Create a KeyVault on AWS containing the following keys: username, password, encryptionpassword
+- Create a Microsoft SQL Server database named WB3CDB
+
+- When the project is launched for the first time, the migrations will run automatically, creating the base structure of the database and populating the system tables.
+
+- Local configuration in appsettings:
+
+- Set the database connection string under ConnectionStrings:WB3CDBConnectionString with the parameters of the created database
+
+- Configure the MailConfig parameters
+
+- Configure the Seller parameters
+
+- Set the Stripe apikey
+
+- Configure the WB3CSettings parameters
+
+- System tables update:
+
+- Chains table
+
+- Insert the destination chains, making sure to fill in all required fields
+
+- Payment.Parametri table
+
+- Set/add the following parameters:
+
+- CancelURL → URL used by Stripe to redirect the user in case of failed payment (/payment/cancel)
+
+- delaySeconds → Wait time between each request for payment status
+
+- PaymentAttempts → Number of attempts to request payment status from Stripe
+
+- LogLevel → Logging depth for payments
+
+- maxAttempts → Maximum number of attempts to query Stripe for payment status
+
+- SuccessURL → URL used by Stripe to redirect the user in case of successful payment (/payment/redirect)
+
+- TipoPagamento table
+
+- Enable Stripe payments by setting the Abilitato flag to true
+
+###
+
+
 ### **6. Conclusion**
 Trust Chain presents itself as a reliable, scalable, and cutting-edge platform for the multi-chain management and distribution of digital credentials. By integrating modern technologies such as IPFS, smart contracts, and decentralized bridges, the system ensures transparent, secure, and immutable handling of certified data.
 
@@ -184,6 +239,3 @@ The platform’s design prioritizes usability, simplifying the tasks of Supervis
 
 Finally, the modular architecture allows for future expansion to additional blockchains, making Trust Chain a flexible solution ready for the evolution of the Web3 ecosystem.
 ###
-||||
-| :- | :-: | -: |
-
