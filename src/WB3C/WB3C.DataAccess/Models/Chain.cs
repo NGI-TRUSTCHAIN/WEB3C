@@ -18,4 +18,5 @@ public class Chain : BaseModel
     public string? KeyVaultSecretAdminAddressPrivateKey { get; set; }
     public string? KeyVaultSecretIPFSApiKey { get; set; }
     public string? KeyVaultSecretIPFSApiSecret { get; set; }
+    public string? UrlChainHomePage { get; set; }
 }

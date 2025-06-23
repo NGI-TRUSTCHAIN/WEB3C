@@ -161,7 +161,8 @@ namespace WB3C.MigrationToolOracleWebServer.Services
                         Id = chain.Id,
                         Name = chain.Name,
                         Description = chain.Description,
-                        Logo = chain.Logo
+                        Logo = chain.Logo,
+                        UrlHomePage = chain.UrlChainHomePage,
                     })
                     .ToListAsync();
 

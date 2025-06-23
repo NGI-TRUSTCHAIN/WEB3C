@@ -10,7 +10,6 @@
 
 	<ItemGroup>
 		<PackageReference Include="AWSSDK.SecretsManager" Version="3.7.400.132" />
-		<PackageReference Include="BcSoft.PaymentLibrary" Version="0.2.0" />
 		<PackageReference Include="Hangfire" Version="1.8.18" />
 		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.4" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.4">
@@ -27,12 +26,22 @@
 		<PackageReference Include="Scriban" Version="6.2.0" />
 		<PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
 		<PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+		<PackageReference Include="Stripe.net" Version="47.4.0" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<ProjectReference Include="..\WB3C.BridgeChain\WB3C.BridgeChain.csproj" />
 		<ProjectReference Include="..\WB3C.Common\WB3C.Common.csproj" />
 		<ProjectReference Include="..\WB3C.DataAccess\WB3C.DataAccess.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Reference Include="PaymentLibrary">
+	    <HintPath>ExternalDll\PaymentLibrary.dll</HintPath>
+	  </Reference>
+	  <Reference Include="UtilsLibrary">
+	    <HintPath>ExternalDll\UtilsLibrary.dll</HintPath>
+	  </Reference>
 	</ItemGroup>
 
 </Project>

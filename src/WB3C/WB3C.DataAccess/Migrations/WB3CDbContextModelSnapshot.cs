@@ -76,6 +76,9 @@ namespace WB3C.DataAccess.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("UrlChainHomePage")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("UrlExplorer")
                         .HasColumnType("nvarchar(max)");
 
