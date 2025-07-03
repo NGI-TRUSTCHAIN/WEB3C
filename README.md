@@ -187,7 +187,36 @@ The use of the platform involves the application of a transaction fee for each o
 - Clone the repository from Git
 - Open the WB3C.sln file located at src/WB3C/
 - Create a KeyVault on AWS containing the following keys: username, password, encryptionpassword
+```
+aws secretsmanager create-secret \
+  --name MyApp/Credentials \
+  --description "Credenziali per la mia applicazione" \
+  --secret-string '{"username":"myUser","password":"myPass123","encryptionpassword":"encPass!@#"}'
+```
+
+  
 - Create a Microsoft SQL Server database named WB3CDB
+
+```
+-- Create a new database with English (US) collation
+CREATE DATABASE WB3CDB
+COLLATE Latin1_General_CI_AS;  -- Case Insensitive, Accent Sensitive
+
+-- Optionally, set additional options if needed
+ALTER DATABASE MyEnglishDb
+SET RECOVERY SIMPLE;
+
+ALTER DATABASE MyEnglishDb
+SET ANSI_NULLS ON;
+
+ALTER DATABASE MyEnglishDb
+SET ANSI_PADDING ON;
+
+ALTER DATABASE MyEnglishDb
+SET ANSI_WARNINGS ON;
+```
+
+
 
 - When the project is launched for the first time, the migrations will run automatically, creating the base structure of the database and populating the system tables. Otherwise you can find the script [here](https://github.com/NGI-TRUSTCHAIN/WEB3C/blob/main/WB3CDB_Script.sql)
 
