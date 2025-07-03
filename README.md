@@ -183,7 +183,7 @@ The use of the platform involves the application of a transaction fee for each o
 -----
 
 
-### **7. Installation instructions**
+### **6. Installation instructions**
 - Clone the repository from Git
 - Open the WB3C.sln file located at src/WB3C/
 - Create a KeyVault on AWS containing the following keys: username, password, encryptionpassword
@@ -264,7 +264,7 @@ Change the VAT rate applied in your country. The Italian rate is inserted by def
 ###
 
 
-### **6. Conclusion**
+### **7. Conclusion**
 Trust Chain presents itself as a reliable, scalable, and cutting-edge platform for the multi-chain management and distribution of digital credentials. By integrating modern technologies such as IPFS, smart contracts, and decentralized bridges, the system ensures transparent, secure, and immutable handling of certified data.
 
 The platform’s design prioritizes usability, simplifying the tasks of Supervisors and delivering a smooth user experience, without compromising on the robustness and reliability of the technical infrastructure.
