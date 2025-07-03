@@ -189,45 +189,48 @@ The use of the platform involves the application of a transaction fee for each o
 - Create a KeyVault on AWS containing the following keys: username, password, encryptionpassword
 - Create a Microsoft SQL Server database named WB3CDB
 
-- When the project is launched for the first time, the migrations will run automatically, creating the base structure of the database and populating the system tables.
+- When the project is launched for the first time, the migrations will run automatically, creating the base structure of the database and populating the system tables. Otherwise you can find the script here (TODO Carica file sql e incolla l'url)
 
-- Local configuration in appsettings:
+- Configuration in appsettings for client project
+```
+  "APIBaseUrl": "https://localhost:7063" = server url
+```
 
-- Set the database connection string under ConnectionStrings:WB3CDBConnectionString with the parameters of the created database
+- Configuration in appsettings for server project.
 
-- Configure the MailConfig parameters
+You can find a complete example here (TODO Carica il file json e incolla l'url)
 
-- Configure the Seller parameters
+N.B.
+Comments are not supported in standard JSON files, this file is provided only as an example with the information needed to implement the file in your project with the correct information
 
-- Set the Stripe apikey
+AWSSecret parameters should be used for production only
 
-- Configure the WB3CSettings parameters
 
 - System tables update:
 
 - Chains table
 
-- Insert the destination chains, making sure to fill in all required fields
+Insert the destination chains, making sure to fill in all required fields
 
-- Payment.Parametri table
+N.B. 
+You can find an example here with extensive comments here (TODO Carica file sql e incolla l'url)
 
-- Set/add the following parameters:
-
-- CancelURL → URL used by Stripe to redirect the user in case of failed payment (/payment/cancel)
-
-- delaySeconds → Wait time between each request for payment status
-
-- PaymentAttempts → Number of attempts to request payment status from Stripe
-
-- LogLevel → Logging depth for payments
-
-- maxAttempts → Maximum number of attempts to query Stripe for payment status
-
-- SuccessURL → URL used by Stripe to redirect the user in case of successful payment (/payment/redirect)
+- Payment.Parametri table 
+Set/add the following parameters
+```
+CancelURL 		→ URL used by Stripe to redirect the user in case of failed payment (/payment/cancel)
+delaySeconds 	→ Wait time between each request for payment status
+PaymentAttempts → Number of attempts to request payment status from Stripe
+LogLevel 		→ Logging depth for payments
+maxAttempts 	→ Maximum number of attempts to query Stripe for payment status
+SuccessURL 		→ URL used by Stripe to redirect the user in case of successful payment (/payment/redirect)
+```
 
 - TipoPagamento table
+Enable Stripe payments by setting the Abilitato flag to true
 
-- Enable Stripe payments by setting the Abilitato flag to true
+- AliquotaIva table
+Change the VAT rate applied in your country. The Italian rate is inserted by default
 
 ###
 
