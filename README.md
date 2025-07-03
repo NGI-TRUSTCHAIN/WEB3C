@@ -193,7 +193,7 @@ aws secretsmanager create-secret \
   --description "Credenziali per la mia applicazione" \
   --secret-string '{"username":"myUser","password":"myPass123","encryptionpassword":"encPass!@#"}'
 ```
-
+N.b. : The password must be in the following format: 32 characters, including lowercase letters, uppercase letters, numbers, and symbols.
   
 - Create a Microsoft SQL Server database named WB3CDB
 
