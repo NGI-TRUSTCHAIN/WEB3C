@@ -189,7 +189,7 @@ The use of the platform involves the application of a transaction fee for each o
 - Create a KeyVault on AWS containing the following keys: username, password, encryptionpassword
 - Create a Microsoft SQL Server database named WB3CDB
 
-- When the project is launched for the first time, the migrations will run automatically, creating the base structure of the database and populating the system tables. Otherwise you can find the script here (TODO Carica file sql e incolla l'url)
+- When the project is launched for the first time, the migrations will run automatically, creating the base structure of the database and populating the system tables. Otherwise you can find the script [here](https://github.com/NGI-TRUSTCHAIN/WEB3C/blob/main/WB3CDB_Script.sql)
 
 - Configuration in appsettings for client project
 ```
@@ -198,7 +198,7 @@ The use of the platform involves the application of a transaction fee for each o
 
 - Configuration in appsettings for server project.
 
-You can find a complete example here (TODO Carica il file json e incolla l'url)
+You can find a complete example [here](https://github.com/NGI-TRUSTCHAIN/WEB3C/blob/main/appsettings.example.json)
 
 N.B.
 Comments are not supported in standard JSON files, this file is provided only as an example with the information needed to implement the file in your project with the correct information
@@ -213,17 +213,17 @@ AWSSecret parameters should be used for production only
 Insert the destination chains, making sure to fill in all required fields
 
 N.B. 
-You can find an example here with extensive comments here (TODO Carica file sql e incolla l'url)
+You can find an example here with extensive comments [here](https://github.com/NGI-TRUSTCHAIN/WEB3C/blob/main/ExampleInsertIntoChains.sql)
 
 - Payment.Parametri table 
 Set/add the following parameters
 ```
-CancelURL 		→ URL used by Stripe to redirect the user in case of failed payment (/payment/cancel)
-delaySeconds 	→ Wait time between each request for payment status
+CancelURL       → URL used by Stripe to redirect the user in case of failed payment (/payment/cancel)
+delaySeconds    → Wait time between each request for payment status
 PaymentAttempts → Number of attempts to request payment status from Stripe
-LogLevel 		→ Logging depth for payments
-maxAttempts 	→ Maximum number of attempts to query Stripe for payment status
-SuccessURL 		→ URL used by Stripe to redirect the user in case of successful payment (/payment/redirect)
+LogLevel        → Logging depth for payments
+maxAttempts     → Maximum number of attempts to query Stripe for payment status
+SuccessURL      → URL used by Stripe to redirect the user in case of successful payment (/payment/redirect)
 ```
 
 - TipoPagamento table
