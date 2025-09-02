@@ -2,7 +2,7 @@
 
 # ![](Aspose.Words.24d9bb4a-5b99-42fa-b578-498afa755ce3.001.png)
 
-
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ### **1. Introduction**
 This document provides a detailed description of the functional requirements of the WB3C web platform — an innovative system designed to manage certified digital credentials distributed across blockchains in a simple, secure, and transparent manner.
